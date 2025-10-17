@@ -4,7 +4,7 @@ import { Link } from "react-router-dom";
 const Hero = () => {
   return (
     <section
-      className="relative flex items-center justify-end min-h-screen bg-cover bg-center text-white px-8 md:px-20"
+      className="relative flex items-center justify-end min-h-screen bg-cover bg-center text-white px-8 md:px-2 pt-4 mt-23"
       style={{
         backgroundImage: "url('/images/hero.jpeg')",
       }}
@@ -26,7 +26,7 @@ const Hero = () => {
         {/* Buttons */}
         <div className="flex justify-end gap-5 pt-6">
           <Link
-            to="/create-post"
+            to="/registration"
             className="px-8 py-3 bg-white text-[#5C0E8A] font-bold rounded-full shadow-lg hover:shadow-white/20 hover:scale-105 transition-all duration-300"
           >
             Get Started

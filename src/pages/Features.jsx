@@ -83,7 +83,7 @@ export default function Features() {
   ];
 
   return (
-    <div className="bg-gradient-to-br from-[#290357] via-[#3b0558] to-[#2e045f] text-white">
+    <div className="bg-gradient-to-br from-[#290357] via-[#3b0558] to-[#2e045f] text-white mt-20">
       {/* HERO SECTION */}
       <section className="py-24 text-center px-6 max-w-4xl mx-auto">
         <h1 className="text-4xl md:text-5xl font-bold mb-4">

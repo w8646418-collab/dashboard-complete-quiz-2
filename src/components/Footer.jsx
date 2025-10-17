@@ -15,7 +15,7 @@ const Footer = () => {
           <div>
             <div className="flex items-center gap-2 mb-4">
               <span className="text-2xl font-extrabold text-[#5C0E8A] tracking-wide">
-                SocialPlanner
+                Postify
               </span>
             </div>
             <p className="text-gray-600 leading-relaxed">
@@ -47,26 +47,26 @@ const Footer = () => {
               </li>
               <li>
                 <a
-                  href="/features"
+                  href="/C:\Users\user\Desktop\social media post planner\src\pages\About.jsx"
                   className="hover:text-[#b026ff] transition-all duration-300"
                 >
-                  Features
+                  About
                 </a>
               </li>
               <li>
                 <a
-                  href="/create-post"
+                  href="/C:\Users\user\Desktop\social media post planner\src\pages\Features.jsx"
                   className="hover:text-[#b026ff] transition-all duration-300"
                 >
-                  Create Post
+                  Services
                 </a>
               </li>
               <li>
                 <a
-                  href="/hashtag-planner"
+                  href="/C:\Users\user\Desktop\social media post planner\src\pages\Contact.jsx"
                   className="hover:text-[#b026ff] transition-all duration-300"
                 >
-                  Hashtag Planner
+                  Contact Us
                 </a>
               </li>
             </ul>
@@ -91,7 +91,7 @@ const Footer = () => {
         {/* ===== Bottom Line ===== */}
         <div className="border-t border-[#e3d7ff] mt-10 pt-6 text-center">
           <p className="text-gray-600 text-sm">
-            © 2025 <span className="font-semibold text-[#5C0E8A]">SocialPlanner</span>. 
+            © 2025 <span className="font-semibold text-[#5C0E8A]">Postify</span>. 
             All rights reserved.
           </p>
         </div>

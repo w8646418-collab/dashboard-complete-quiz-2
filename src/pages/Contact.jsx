@@ -3,19 +3,10 @@ import React from "react";
 function Contact() {
   return (
     <div className="font-poppins text-gray-900">
-      <section className="relative flex flex-col items-center justify-center text-center px-12 py-16 min-h-screen">
-        {/* Background Image */}
-        <div
-          className="absolute inset-0 bg-cover bg-center bg-no-repeat"
-          style={{
-            backgroundImage: "url('/images/contacthero.jpeg')",
-            filter: "brightness(0.8)", // 👈 sirf image dark hogi
-            zIndex: "-1",
-          }}
-        ></div>
+      <section className="bg-[url('/images/contacthero.jpeg')] relative flex flex-col items-center justify-center min-h-screen bg-cover bg-center text-white px-8 md:px-2 pt-4 mt-23">
 
         {/* Text Content */}
-        <h2 className="text-4xl font-bold text-[#ffb703] mb-3 z-10">
+        <h2 className="text-4xl font-extrabold text-[#ffb703] mb-3 z-10">
           We’d Love to Hear From You
         </h2>
         <p className="text-lg max-w-2xl text-white z-10">
@@ -24,7 +15,6 @@ function Contact() {
           grow your social media presence together!
         </p>
       </section>
-
       {/* Contact Info Section */}
       <section className="relative bg-gradient-to-br from-[#fdf4ff] via-[#fff9f3] to-[#fef6ff] py-24 px-8 min-h-screen overflow-hidden">
         {/* Decorative background glow */}
@@ -45,11 +35,11 @@ function Contact() {
         {/* Contact Layout */}
         <div className="relative z-10 grid md:grid-cols-3 gap-10 max-w-6xl mx-auto">
           {/* Phone */}
-          <div className="bg-white/40 backdrop-blur-lg border border-white/50 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center">
+          <div className="bg-white/40 backdrop-blur-lg border border-[#7a00cc]  rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center">
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-gradient-to-br from-[#efac02] to-[#ffd75b] shadow-md mb-5">
               <i className="fas fa-phone text-2xl text-white"></i>
             </div>
-            <h3 className="text-xl font-semibold text-[#7a00cc] mb-2">
+            <h3 className="text-xl font-extrabold text-[#7a00cc] mb-2">
               Call Us
             </h3>
             <p className="text-gray-700">+92-26673678</p>
@@ -57,22 +47,22 @@ function Contact() {
           </div>
 
           {/* Email */}
-          <div className="bg-white/40 backdrop-blur-lg border border-white/50 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center md:-mt-10">
+          <div className="bg-white/40 backdrop-blur-lg border border-[#7a00cc]  rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center md:-mt-10">
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-gradient-to-br from-[#6b1f97] to-[#9d55cc] shadow-md mb-5">
               <i className="fas fa-envelope text-2xl text-white"></i>
             </div>
-            <h3 className="text-xl font-semibold text-[#7a00cc] mb-2">
+            <h3 className="text-xl font-extrabold text-[#7a00cc] mb-2">
               Email Us
             </h3>
-            <p className="text-gray-700">Postify@gmail.com</p>
+            <p className="text-gray-700">info@socialplanner.com</p>
           </div>
 
           {/* Address */}
-          <div className="bg-white/40 backdrop-blur-lg border border-white/50 rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center md:mt-10">
+          <div className="bg-white/40 backdrop-blur-lg border border-[#7a00cc] rounded-3xl shadow-lg hover:-translate-y-2 hover:shadow-2xl transition-all duration-500 p-8 flex flex-col items-center text-center">
             <div className="w-16 h-16 flex items-center justify-center rounded-full bg-gradient-to-br from-[#efac02] to-[#ffd75b] shadow-md mb-5">
               <i className="fas fa-map-marker-alt text-2xl text-white"></i>
             </div>
-            <h3 className="text-xl font-semibold text-[#7a00cc] mb-2">
+            <h3 className="text-xl font-extrabold text-[#7a00cc] mb-2">
               Visit Us
             </h3>
             <p className="text-gray-700">Gujrat, Pakistan - 50700</p>

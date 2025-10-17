@@ -1,175 +1,185 @@
-"use client"
+import React, { useState, useEffect } from "react";
+import { FaPen } from "react-icons/fa";
 
-import { useState } from "react"
-import ScheduleConfirmation from "../components/ScheduleConfirmation"
 
-export default function CreatePost() {
-  const [postContent, setPostContent] = useState("")
-  const [scheduledDate, setScheduledDate] = useState("")
-  const [scheduledTime, setScheduledTime] = useState("")
-  const [showConfirmation, setShowConfirmation] = useState(false)
+const CreatePost = () => {
+  const [posts, setPosts] = useState(() => {
+    const saved = localStorage.getItem("posts");
+    return saved ? JSON.parse(saved) : [];
+  });
 
-  const handleSchedulePost = (e) => {
-    e.preventDefault()
+  const [formData, setFormData] = useState({
+    title: "",
+    platform: "",
+    schedule: "",
+    status: "Scheduled",
+  });
 
-    if (!postContent || !scheduledDate || !scheduledTime) {
-      alert("Please fill in all fields")
-      return
-    }
+  useEffect(() => {
+    localStorage.setItem("posts", JSON.stringify(posts));
+  }, [posts]);
 
-    setShowConfirmation(true)
-  }
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.id]: e.target.value });
+  };
 
-  const handleAutomaticPost = () => {
-    alert("Automatic Posting feature is coming soon! Stay tuned for updates.")
-  }
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const newPost = { id: Date.now(), ...formData };
+    setPosts([...posts, newPost]);
+    setFormData({
+      title: "",
+      platform: "",
+      schedule: "",
+      status: "Scheduled",
+    });
+    alert("✅ Post scheduled successfully!");
+  };
 
-  const handleCloseConfirmation = () => {
-    setShowConfirmation(false)
-    setPostContent("")
-    setScheduledDate("")
-    setScheduledTime("")
-  }
+  const handleDelete = (id) => {
+    setPosts(posts.filter((p) => p.id !== id));
+  };
 
   return (
-    <div className="min-h-screen bg-dark-300">
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
-        <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-white mb-4">Create Your Post</h1>
-          <p className="text-xl text-gray-400 leading-relaxed">
-            Compose your content and schedule it for the perfect time.
-          </p>
-        </div>
+    <section className="min-h-screen bg-gradient-to-br from-purple-100 via-purple-200 to-pink-100 text-gray-800 py-16 px-8 mt-18 relative overflow-hidden">
+      {/* Decorative blur orbs for glow effect */}
+      <div className="absolute top-10 left-10 w-72 h-72 bg-purple-400 opacity-25 blur-3xl rounded-full"></div>
+      <div className="absolute bottom-20 right-10 w-96 h-96 bg-pink-300 opacity-30 blur-3xl rounded-full"></div>
 
-        <div className="bg-dark-100 border border-gray-800 rounded-lg p-8">
-          <form onSubmit={handleSchedulePost}>
-            <div className="mb-6">
-              <label htmlFor="postContent" className="block text-white font-medium mb-2">
-                Post Content
+      <div className="max-w-5xl mx-auto">
+        <h1 className="text-4xl md:text-5xl font-bold text-purple-800 mb-13 pt-6 text-center flex items-center justify-center gap-3">
+          <FaPen className="text-purple-800" />
+          Create Post
+        </h1>
+
+
+        {/* Form Section */}
+        <div className="bg-white shadow-lg rounded-2xl p-8 mb-10">
+          <h1 className="text-2xl md:text-3xl font-semibold text-purple-800 mb-10 text-center">
+            Add a new Post
+          </h1>
+          <form
+            onSubmit={handleSubmit}
+            className="space-y-4 max-w-lg mx-auto"
+          >
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Title
               </label>
-              <textarea
-                id="postContent"
-                value={postContent}
-                onChange={(e) => setPostContent(e.target.value)}
-                placeholder="What's on your mind?"
-                rows={6}
-                className="w-full bg-dark-200 border border-gray-800 rounded-lg px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:border-primary transition-colors resize-none"
+              <input
+                type="text"
+                id="title"
+                value={formData.title}
+                onChange={handleChange}
+                required
+                className="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
               />
-              <p className="text-gray-400 text-sm mt-2">{postContent.length} characters</p>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
-              <div>
-                <label htmlFor="scheduledDate" className="block text-white font-medium mb-2">
-                  Schedule Date
-                </label>
-                <input
-                  type="date"
-                  id="scheduledDate"
-                  value={scheduledDate}
-                  onChange={(e) => setScheduledDate(e.target.value)}
-                  className="w-full bg-dark-200 border border-gray-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
-                />
-              </div>
-
-              <div>
-                <label htmlFor="scheduledTime" className="block text-white font-medium mb-2">
-                  Schedule Time
-                </label>
-                <input
-                  type="time"
-                  id="scheduledTime"
-                  value={scheduledTime}
-                  onChange={(e) => setScheduledTime(e.target.value)}
-                  className="w-full bg-dark-200 border border-gray-800 rounded-lg px-4 py-3 text-white focus:outline-none focus:border-primary transition-colors"
-                />
-              </div>
-            </div>
-
-            <div className="flex flex-col sm:flex-row gap-4">
-              <button
-                type="submit"
-                className="flex-1 bg-primary hover:bg-green-600 text-white font-medium py-3 rounded-lg transition-colors"
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Platform
+              </label>
+              <select
+                id="platform"
+                value={formData.platform}
+                onChange={handleChange}
+                required
+                className="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
               >
-                Schedule Post
-              </button>
-
-              <button
-                type="button"
-                onClick={handleAutomaticPost}
-                className="flex-1 bg-dark-200 hover:bg-dark-300 text-white font-medium py-3 rounded-lg border border-gray-800 transition-colors"
-              >
-                Automatic Post
-              </button>
+                <option value="">---Select---</option>
+                <option value="Facebook">Facebook</option>
+                <option value="Instagram">Instagram</option>
+                <option value="Twitter">Twitter</option>
+                <option value="TikTok">TikTok</option>
+                <option value="YouTube">YouTube</option>
+              </select>
             </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Scheduled At
+              </label>
+              <input
+                type="datetime-local"
+                id="schedule"
+                value={formData.schedule}
+                onChange={handleChange}
+                required
+                className="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              />
+            </div>
+
+            <div>
+              <label className="block text-sm font-medium text-gray-700">
+                Status
+              </label>
+              <select
+                id="status"
+                value={formData.status}
+                onChange={handleChange}
+                className="w-full mt-1 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-purple-500 focus:outline-none"
+              >
+                <option value="">---select---</option>
+                <option value="Scheduled">Scheduled</option>
+                <option value="Pending">Pending</option>
+                <option value="Published">Published</option>
+                <option value="Failed">Failed</option>
+              </select>
+            </div>
+
+            <button
+              type="submit"
+              className="bg-purple-700 text-white py-3 px-8 rounded-lg hover:bg-purple-800 transition w-full"
+            >
+              Schedule Post
+            </button>
           </form>
-
-          <div className="mt-8 pt-8 border-t border-gray-800">
-            <h3 className="text-white font-semibold mb-4">Quick Tips</h3>
-            <ul className="space-y-2">
-              <li className="flex items-start space-x-2">
-                <svg
-                  className="w-5 h-5 text-primary flex-shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <span className="text-gray-400 text-sm">
-                  Schedule posts during peak engagement hours for better reach
-                </span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <svg
-                  className="w-5 h-5 text-primary flex-shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <span className="text-gray-400 text-sm">
-                  Use the Hashtag Planner to find relevant tags for your content
-                </span>
-              </li>
-              <li className="flex items-start space-x-2">
-                <svg
-                  className="w-5 h-5 text-primary flex-shrink-0 mt-0.5"
-                  fill="none"
-                  stroke="currentColor"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    strokeWidth={2}
-                    d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"
-                  />
-                </svg>
-                <span className="text-gray-400 text-sm">Keep your content concise and engaging for maximum impact</span>
-              </li>
-            </ul>
-          </div>
         </div>
-      </div>
 
-      <ScheduleConfirmation
-        isOpen={showConfirmation}
-        onClose={handleCloseConfirmation}
-        scheduledDate={scheduledDate}
-        scheduledTime={scheduledTime}
-      />
-    </div>
-  )
-}
+        {/* Display Posts Table */}
+        {posts.length > 0 && (
+          <div className="bg-white shadow-md rounded-2xl p-6">
+            <h2 className="text-2xl font-bold text-purple-800 mb-4">
+              All Posts
+            </h2>
+            <table className="w-full border-collapse text-2x1">
+              <thead>
+                <tr className="bg-yellow-400 text-purple-900">
+                  <th className="p-3 text-left">Title</th>
+                  <th className="p-3 text-left">Platform</th>
+                  <th className="p-3 text-left">Scheduled At</th>
+                  <th className="p-3 text-left">Status</th>
+                  <th className="p-3 text-center">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                {posts.map((post) => (
+                  <tr
+                    key={post.id}
+                    className="border-b hover:bg-purple-50 transition"
+                  >
+                    <td className="p-3">{post.title}</td>
+                    <td className="p-3">{post.platform}</td>
+                    <td className="p-3">{post.schedule}</td>
+                    <td className="p-3">{post.status}</td>
+                    <td className="p-3 text-center">
+                      <button
+                        onClick={() => handleDelete(post.id)}
+                        className="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded-lg text-sm"
+                      >
+                        Delete
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+      </div>
+    </section>
+  );
+};
+
+export default CreatePost;

@@ -3,13 +3,13 @@ import Navbar from "./components/Navbar"
 import Footer from "./components/Footer"
 import Home from "./pages/Home"
 import Features from "./pages/Features"
-import CreatePost from "./pages/CreatePost"
-import HashtagPlanner from "./pages/HashtagPlanner"
 import About from "./pages/About"
 import Dashboard from "./pages/Dashboard"
 import Login from "./pages/Login"
 import Registration from "./pages/Registration"
 import Contact from "./pages/Contact"
+import CreatePost from "./pages/CreatePost"
+import HashtagPlanner from "./pages/HashtagPlanner"
 
 function App() {
   return (
@@ -25,6 +25,8 @@ function App() {
             <Route path="/registration" element={<Registration />} />
             <Route path="/login" element={<Login />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/create-post" element={<CreatePost />} />
+            <Route path="/hashtag-planner" element={<HashtagPlanner />} />
           </Routes>
         </main>
         <Footer />

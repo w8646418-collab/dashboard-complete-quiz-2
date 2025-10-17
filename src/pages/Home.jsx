@@ -87,329 +87,393 @@ export default function Home() {
           </div>
         </div>
       </section>
+    {/* Calender */}
+  <section className="relative bg-gradient-to-b from-indigo-50 via-white to-indigo-100 py-24 overflow-hidden">
+  {/* Soft floating abstract shapes for style */}
+  <div className="absolute -top-32 -left-32 w-96 h-96 bg-purple-200/30 rounded-full filter blur-3xl animate-pulse-slow"></div>
+  <div className="absolute -bottom-32 -right-32 w-96 h-96 bg-yellow-200/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
 
-      {/* CALENDAR  */}
-      <section className="bg-gradient-to-br from-[#250234] via-[#3a005a] to-[#37034f] py-20 relative overflow-hidden">
-        <h2 className="text-5xl font-bold text-center text-[#f6c90e] leading-tight mb-4">
-          Manage Your Content at a Glance
-        </h2>
-        <p className="text-gray-200 text-center text-lg pb-10 leading-relaxed">
-          Stay organized, track campaigns, and visualize your social schedule —
-          all in one intuitive dashboard built to save time.
-        </p>
+  <div className="max-w-7xl mx-auto px-6 flex flex-col lg:flex-row gap-12">
+    {/* Stats & Timeline panel */}
+    <div className="lg:w-1/2 flex flex-col gap-8">
+      <h2 className="text-4xl font-extrabold text-gray-800 mb-4 text-center lg:text-left">
+        Manage Your Content Effortlessly
+      </h2>
+      <p className="text-gray-600 text-center lg:text-left">
+        Track your campaigns, upcoming posts, and overall social activity in one smooth, interactive dashboard.
+      </p>
 
-        <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 lg:grid-cols-2 gap-16 relative z-10 mt-5 items-start">
-          {/* LEFT CONTENT */}
-          <div className="space-y-10">
-            {/* STATS CARDS */}
-            <div className="grid grid-cols-2 gap-6">
-              {[
-                { num: "12", label: "Scheduled Posts" },
-                { num: "8", label: "Completed Posts" },
-                { num: "3", label: "Pending Reviews" },
-                { num: "2", label: "Collaborations" },
-              ].map((item, i) => (
-                <div
-                  key={i}
-                  className="bg-white/90 p-6 rounded-2xl shadow-md hover:shadow-lg border border-white/40 text-center transition-all duration-300 hover:scale-[1.03]"
-                >
-                  <div className="text-3xl font-bold text-[#5c2484]">
-                    {item.num}
-                  </div>
-                  <div className="text-gray-600 text-sm mt-1">{item.label}</div>
-                </div>
-              ))}
-            </div>
-
-            {/* UPCOMING POST CARD */}
-            <div className="bg-white/90 backdrop-blur-md p-6 rounded-3xl shadow-xl  border border-white/30 hover:shadow-2xl transition duration-300">
-              <h3 className="text-lg font-semibold text-[#5c2484] mb-4">
-                Upcoming Post
-              </h3>
-              <div className="flex items-center gap-4">
-                <img
-                  src="https://images.openai.com/thumbnails/url/kffOsHicu5meUVJSUGylr5-al1xUWVCSmqJbkpRnoJdeXJJYkpmsl5yfq5-Zm5ieWmxfaAuUsXL0S7F0Tw62MPYuNLcIyC0sTyuM8HdxLKkMKvH2SA0x8HELjPL38vR1Mgq2zHf2cvQvVyu2NTQAAP-pJFE"
-                  alt="Upcoming Post"
-                  className="w-20 h-20 object-cover rounded-xl"
-                />
-                <div>
-                  <h4 className="font-semibold text-gray-800">
-                    🌟 Product Launch Reel
-                  </h4>
-                  <p className="text-gray-500 text-sm mt-1">
-                    Scheduled for October 21, 2025
-                  </p>
-                  <span className="mt-2 inline-block px-3 py-1 text-xs font-medium bg-[#7a00cc]/10 text-[#7a00cc] rounded-full">
-                    Instagram • Reel
-                  </span>
-                </div>
-              </div>
-            </div>
+      {/* Stats Cards */}
+      <div className="grid grid-cols-2 gap-6 mt-6">
+        {[
+          { num: 12, label: "Scheduled", color: "#7a00cc" },
+          { num: 8, label: "Completed", color: "#3a005a" },
+          { num: 3, label: "Pending", color: "#ff5da2" },
+          { num: 2, label: "Collaborations", color: "#34d399" },
+        ].map((item, i) => (
+          <div key={i} className="relative bg-white p-6 rounded-3xl shadow-lg hover:shadow-2xl transition-transform transform hover:-translate-y-2">
+            <div className="text-3xl font-bold" style={{ color: item.color }}>{item.num}</div>
+            <div className="text-gray-500 mt-1">{item.label}</div>
+            {/* Decorative ring */}
+            <div className="absolute -top-4 -right-4 w-16 h-16 border-2 rounded-full border-dashed" style={{ borderColor: item.color + "50" }}></div>
           </div>
+        ))}
+      </div>
 
-          {/* RIGHT CALENDAR PREVIEW */}
-          <div className="bg-white rounded-3xl shadow-[0_0_60px_rgba(122,0,204,0.15)] p-8 border border-gray-100 hover:shadow-[0_0_80px_rgba(122,0,204,0.25)] transition-all duration-500">
-            <div className="flex items-center justify-between mb-6">
-              <div>
-                <h3 className="text-2xl font-bold text-[#5c2484]">
-                  October 2025
-                </h3>
-                <p className="text-sm text-gray-500">
-                  Monthly Content Calendar
-                </p>
-              </div>
-              <div className="flex items-center gap-2">
-                <button className="px-3 py-1 text-sm rounded-lg bg-gray-100 hover:bg-gray-200 transition">
-                  Prev
-                </button>
-                <button className="px-3 py-1 text-sm rounded-lg bg-gray-100 hover:bg-gray-200 transition">
-                  Next
-                </button>
-              </div>
-            </div>
-
-            {/* DAYS */}
-            <div className="grid grid-cols-7 text-center text-sm font-semibold text-gray-500 mb-4">
-              {["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"].map((d) => (
-                <div key={d}>{d}</div>
-              ))}
-            </div>
-
-            {/* DATE CELLS */}
-            <div className="grid grid-cols-7 gap-2 text-sm">
-              {Array.from({ length: 31 }, (_, i) => i + 1).map((day) => (
-                <div
-                  key={day}
-                  className={`relative p-4 rounded-xl border text-center transition-all duration-300 cursor-pointer
-            ${
-              day === 7
-                ? "bg-[#7a00cc] text-white font-semibold"
-                : day === 21
-                ? "bg-pink-100 border-pink-200"
-                : day === 30
-                ? "bg-green-100 border-green-200"
-                : "bg-white hover:bg-indigo-50 border-gray-100"
-            }`}
-                >
-                  {day}
-                  {day === 7 && (
-                    <div className="text-[10px] absolute bottom-1 left-1/2 -translate-x-1/2 bg-white/20 px-2 py-0.5 rounded-full">
-                      Reels
-                    </div>
-                  )}
-                  {day === 21 && (
-                    <div className="text-[10px] absolute bottom-1 left-1/2 -translate-x-1/2 bg-pink-500 text-white px-2 py-0.5 rounded-full">
-                      Collab
-                    </div>
-                  )}
-                  {day === 30 && (
-                    <div className="text-[10px] absolute bottom-1 left-1/2 -translate-x-1/2 bg-green-500 text-white px-2 py-0.5 rounded-full">
-                      Post
-                    </div>
-                  )}
-                </div>
-              ))}
-            </div>
-
-            {/* LEGEND */}
-            <div className="mt-6 flex flex-wrap items-center justify-between text-xs text-gray-500">
+      {/* Upcoming Posts Timeline */}
+      <div className="mt-8 bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-lg">
+        <h3 className="font-semibold text-gray-800 mb-4">Upcoming Posts</h3>
+        <div className="flex flex-col gap-4">
+          {[
+            { title: "Launch Reel", date: "Oct 21", platform: "Instagram", type: "Reel", color: "#7a00cc" },
+            { title: "Collab Video", date: "Oct 25", platform: "TikTok", type: "Collab", color: "#ff5da2" },
+            { title: "Blog Snippet", date: "Oct 30", platform: "LinkedIn", type: "Post", color: "#34d399" },
+          ].map((post, i) => (
+            <div key={i} className="flex items-center justify-between p-3 rounded-xl hover:bg-white/30 transition">
               <div className="flex items-center gap-3">
-                <span className="w-3 h-3 bg-[#7a00cc] rounded-full"></span>{" "}
-                Scheduled
-                <span className="w-3 h-3 bg-green-500 rounded-full ml-4"></span>{" "}
-                Published
-                <span className="w-3 h-3 bg-pink-500 rounded-full ml-4"></span>{" "}
-                Collaboration
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-gradient-to-r from-indigo-100 to-white py-20">
-        <div className="max-w-7xl mx-auto px-6">
-          <div className="flex items-center justify-between mb-6">
-            <div>
-              <h2 className="text-3xl md:text-4xl mb-5 font-bold text-[#5c2484]">
-                Inspiration Board
-              </h2>
-              <p className="text-gray-600 mt-1">
-                A curated list of prompts and ideas for your next posts.
-              </p>
-            </div>
-            <div className="text-sm text-gray-500">
-              Tip: Use these on slow days to stay consistent
-            </div>
-          </div>
-
-          {/* Cards - Flex Layout */}
-          <div className="flex flex-wrap justify-center gap-6">
-            <InspirationCard
-              title="#MondayMotivation"
-              description="Share a short story or quote that motivates your audience."
-              example="How we started vs now"
-            />
-            <InspirationCard
-              title="#BehindTheScenes"
-              description="Show your process—people love authenticity."
-              example="Quick clip of production"
-            />
-            <InspirationCard
-              title="#CustomerSpotlight"
-              description="Highlight a customer story or testimonial."
-              example="Before and after"
-            />
-            <InspirationCard
-              title="#WeekendVibes"
-              description="Share a casual update to humanize your brand."
-              example="Team brunch photo"
-            />
-            <InspirationCard
-              title="#LaunchDay"
-              description="Create excitement with teasers and countdowns."
-              example="3 days to launch"
-            />
-            <InspirationCard
-              title="#HowTo"
-              description="Share tutorials or tips that add value to your followers."
-              example="1-minute tutorial"
-            />
-          </div>
-        </div>
-      </section>
-
-      <section className="relative bg-gradient-to-b from-[#d3cddb] via-indigo-200 to-purple-200 py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_20%_20%,rgba(124,58,237,0.15),transparent_70%)]"></div>
-
-        <div className="max-w-7xl mx-auto px-6 relative z-10 grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
-          <div>
-            <h2 className="text-4xl md:text-5xl font-extrabold text-[#4b1c6f] mb-6 leading-tight">
-              Analytics That Tell Your Story
-            </h2>
-            <p className="text-gray-600 text-lg mb-8 max-w-md">
-              Dive into metrics that actually matter — engagement, consistency,
-              and growth. Get insights you can act on.
-            </p>
-
-            <div className="space-y-6">
-              <div>
-                <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                  <span>Engagement Rate</span>
-                  <span>87%</span>
-                </div>
-                <div className="h-2 bg-indigo-100 rounded-full overflow-hidden">
-                  <div className="h-2 bg-[#7a00cc] w-[87%] rounded-full"></div>
+                <span className="w-3 h-3 rounded-full" style={{ backgroundColor: post.color }}></span>
+                <div>
+                  <h4 className="font-semibold text-gray-800">{post.title}</h4>
+                  <p className="text-sm text-gray-500">{post.date} • {post.platform}</p>
                 </div>
               </div>
-
-              <div>
-                <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                  <span>Reach Growth</span>
-                  <span>+46%</span>
-                </div>
-                <div className="h-2 bg-indigo-100 rounded-full overflow-hidden">
-                  <div className="h-2 bg-indigo-400 w-[46%] rounded-full"></div>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex justify-between text-sm font-medium text-gray-700 mb-1">
-                  <span>Scheduled Posts</span>
-                  <span>142</span>
-                </div>
-                <div className="h-2 bg-indigo-100 rounded-full overflow-hidden">
-                  <div className="h-2 bg-indigo-300 w-[75%] rounded-full"></div>
-                </div>
-              </div>
+              <span className="px-2 py-0.5 text-xs font-semibold rounded-full" style={{ backgroundColor: post.color, color: "#fff" }}>{post.type}</span>
             </div>
-          </div>
+          ))}
+        </div>
+      </div>
+    </div>
 
-          <div className="bg-white/80 backdrop-blur-lg rounded-2xl shadow-xl p-8 relative overflow-hidden">
-            <div className="absolute -top-10 -right-10 w-40 h-40 bg-gradient-to-br from-[#7a00cc] to-indigo-400 rounded-full opacity-20 blur-3xl"></div>
-
-            <div className="mb-6">
-              <h3 className="text-xl font-semibold text-[#4b1c6f]">
-                Engagement Over Time
-              </h3>
-              <p className="text-gray-500 text-sm">Last 6 Months</p>
-            </div>
-
-            <div className="relative h-56 flex items-end justify-between gap-2">
-              {[30, 50, 40, 65, 80, 70].map((height, i) => (
-                <div
-                  key={i}
-                  className="flex-1 bg-gradient-to-t from-indigo-300 to-[#7a00cc] rounded-md transition-all duration-300 hover:opacity-90"
-                  style={{ height: `${height}%` }}
-                ></div>
-              ))}
-            </div>
-
-            <div className="mt-4 flex justify-between text-xs text-gray-500">
-              <span>May</span>
-              <span>Jun</span>
-              <span>Jul</span>
-              <span>Aug</span>
-              <span>Sep</span>
-              <span>Oct</span>
-            </div>
+    {/* Calendar panel */}
+    <div className="lg:w-1/2 relative">
+      <div className="bg-white/80 backdrop-blur-md p-6 rounded-3xl shadow-xl">
+        <div className="flex items-center justify-between mb-6">
+          <h3 className="text-2xl font-bold text-gray-800">October 2025</h3>
+          <div className="flex gap-2">
+            <button className="px-3 py-1 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Prev</button>
+            <button className="px-3 py-1 bg-gray-100 rounded-lg hover:bg-gray-200 transition">Next</button>
           </div>
         </div>
-      </section>
 
-      <section className="relative bg-gradient-to-br from-[#faf5ff] via-white to-[#f3e8ff] py-24 overflow-hidden">
-        <div className="absolute inset-0 opacity-40 bg-[radial-gradient(circle_at_top_left,rgba(180,0,255,0.15),transparent_70%)]"></div>
+        {/* Weekdays */}
+        <div className="grid grid-cols-7 text-center text-sm font-semibold text-gray-500 mb-3">
+          {["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(d => <div key={d}>{d}</div>)}
+        </div>
 
-        <div className="max-w-4xl mx-auto px-6 relative z-10">
-          <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-10 bg-gradient-to-r from-[#5c2484] to-[#9e47ff] bg-clip-text text-transparent">
-            FAQ & Support
-          </h2>
+        {/* Calendar Days */}
+        <div className="grid grid-cols-7 gap-2">
+          {Array.from({ length: 31 }, (_, i) => i + 1).map(day => {
+            const today = new Date().getDate();
+            const isToday = day === today;
+            const events = [
+              { day: 7, type: "Reel", color: "#7a00cc" },
+              { day: 21, type: "Collab", color: "#ff5da2" },
+              { day: 30, type: "Post", color: "#34d399" },
+            ].filter(e => e.day === day);
 
-          <div className="space-y-6">
-            {/* Question 1 */}
-            <div className="group border border-transparent bg-white/60 backdrop-blur-xl rounded-2xl p-6 shadow-[0_0_25px_rgba(180,0,255,0.08)] hover:shadow-[0_0_45px_rgba(180,0,255,0.2)] hover:-translate-y-1.5 transition-all duration-500">
-              <h3 className="font-semibold text-[#5c2484] text-lg flex items-center">
-                <span className="mr-2 text-[#b026ff] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  💡
-                </span>
-                Can I schedule for multiple platforms?
-              </h3>
-              <p className="text-gray-600 mt-2">
-                Yes — schedule and publish to Instagram, X, Facebook, and
-                LinkedIn from one place.
-              </p>
+            return (
+              <div key={day} className={`group relative p-4 rounded-xl cursor-pointer text-center transition-transform ${isToday ? "bg-yellow-300 animate-pulse" : "bg-white/30 hover:bg-white/50"}`}>
+                <div className="font-semibold text-gray-800">{day}</div>
+                <div className="flex flex-col items-center gap-1 mt-1">
+                  {events.map((e,i) => (
+                    <span key={i} className="px-2 py-0.5 text-[10px] font-semibold rounded-full" style={{ backgroundColor: e.color, color: "#fff" }}>{e.type}</span>
+                  ))}
+                </div>
+                {/* Hover preview */}
+                <div className="absolute top-0 left-full ml-2 w-44 p-3 bg-white/90 text-gray-800 rounded-xl shadow-lg opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none text-xs">
+                  {events.length > 0 ? events.map((e,i) => <p key={i}>{e.type} scheduled</p>) : <p className="text-gray-500">No posts</p>}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Legend */}
+        <div className="mt-6 flex flex-wrap gap-4 text-xs text-gray-600">
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#7a00cc]"></span> Reel</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#ff5da2]"></span> Collab</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-[#34d399]"></span> Post</span>
+          <span className="flex items-center gap-1"><span className="w-3 h-3 rounded-full bg-yellow-300"></span> Today</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+{/* Seamless About Section */}
+<section className="relative py-24 bg-gradient-to-b from-white via-purple-50/40 to-white overflow-hidden">
+  {/* soft purple glow accents */}
+  <div className="absolute -top-20 -left-32 w-80 h-80 bg-[#5c2484]/10 blur-3xl rounded-full"></div>
+  <div className="absolute bottom-0 right-0 w-96 h-96 bg-indigo-300/10 blur-3xl rounded-full"></div>
+
+  <div className="relative max-w-5xl mx-auto px-6 text-center">
+    {/* Intro line */}
+    <p className="text-sm uppercase tracking-widest text-[#5c2484]/70 mb-4">
+      Crafted with Vision
+    </p>
+
+    {/* Main heading */}
+    <h2 className="text-4xl md:text-5xl font-bold text-[#5c2484] leading-tight mb-6">
+      Designing a Smarter Way for Brands to Grow
+    </h2>
+
+    <p className="max-w-2xl mx-auto text-gray-700 text-lg leading-relaxed mb-16">
+      We blend creativity, data, and technology to help brands evolve in the digital age — 
+      building stories that connect and experiences that last.  
+      Our mission is simple: make growth effortless, authentic, and beautifully human.
+    </p>
+
+    {/* floating info row */}
+    <div className="flex flex-col md:flex-row justify-center items-center gap-10">
+      <div className="flex-1 border-l-4 border-[#5c2484] pl-6 text-left">
+        <h3 className="text-xl font-semibold text-[#5c2484] mb-2">Who We Are</h3>
+        <p className="text-gray-700 leading-relaxed">
+          A collective of creators, engineers, and thinkers reimagining what digital identity can be.
+        </p>
+      </div>
+
+      <div className="flex-1 border-l-4 border-[#5c2484] pl-6 text-left">
+        <h3 className="text-xl font-semibold text-[#5c2484] mb-2">What We Do</h3>
+        <p className="text-gray-700 leading-relaxed">
+          We craft purposeful solutions — uniting design, automation, and strategy to simplify online growth.
+        </p>
+      </div>
+    </div>
+
+    {/* button */}
+    <div className="mt-16">
+      <a
+        href="/about"
+        className="inline-block text-[#5c2484] font-semibold border border-[#5c2484] px-8 py-3 rounded-full hover:bg-[#5c2484] hover:text-white transition-all duration-300"
+      >
+        More About Us
+      </a>
+    </div>
+  </div>
+</section>
+
+  {/* FAQ */}     
+<section className="relative py-32 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 overflow-hidden">
+
+  <div className="absolute -top-32 -left-32 w-72 h-72 bg-purple-200/20 rounded-full filter blur-3xl animate-spin-slow"></div>
+  <div className="absolute -bottom-32 -right-32 w-72 h-72 bg-yellow-200/10 rounded-full filter blur-3xl animate-pulse-slow"></div>
+
+  <div className="max-w-6xl mx-auto px-6 relative z-10">
+    
+    <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-12 bg-gradient-to-r text-[#5c2484] bg-clip-text t">
+      Frequently Asked Questions
+    </h2>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      {/* Left: Featured questions */}
+      <div className="space-y-6">
+        {[
+          {
+            question: "Can I schedule for multiple platforms?",
+            answer: "Yes! Manage Instagram, X, Facebook & LinkedIn from one dashboard.",
+            color: "bg-purple-100",
+          },
+          {
+            question: "How much does it cost?",
+            answer: "Basic plan is free. Premium unlocks analytics, automation & team features.",
+            color: "bg-yellow-100",
+          },
+        ].map((faq, i) => (
+          <div key={i} className={`${faq.color} rounded-2xl p-5 shadow-lg hover:shadow-2xl transition-all duration-500`}>
+            <h3 className="font-semibold text-gray-800">{faq.question}</h3>
+            <p className="text-gray-700 mt-2 text-sm">{faq.answer}</p>
+          </div>
+        ))}
+      </div>
+
+      {/* Center: Visual interactive FAQ */}
+      <div className="relative bg-white/70 backdrop-blur-md rounded-3xl p-6 shadow-xl hover:shadow-2xl transition-all duration-500 flex flex-col justify-center items-center">
+        <div className="text-purple-600 text-6xl mb-4 animate-bounce-slow">❓</div>
+        <p className="text-center text-gray-700 font-medium text-lg">
+          All your questions answered in one place.
+        </p>
+        <div className="absolute -top-6 -left-6 w-16 h-16 border-2 border-dashed border-purple-300 rounded-full animate-spin-slow"></div>
+        <div className="absolute -bottom-6 -right-6 w-16 h-16 border-2 border-dashed border-yellow-300 rounded-full animate-pulse-slow"></div>
+      </div>
+
+      {/* Right: Collapsible interactive FAQs */}
+      <div className="space-y-4">
+        {[
+          {
+            question: "Is there onboarding?",
+            answer: "Step-by-step guides, tooltips, and video walkthroughs help everyone get started quickly.",
+          },
+          {
+            question: "Can I collaborate with my team?",
+            answer: "Invite team members, assign roles, and manage projects collaboratively.",
+          },
+          {
+            question: "Are there analytics insights?",
+            answer: "Yes! Track engagement, growth, and performance metrics in real-time dashboards.",
+          },
+        ].map((faq, i) => (
+          <details key={i} className="group bg-white/80 backdrop-blur-md rounded-3xl p-5 shadow-md hover:shadow-xl transition-all duration-500 cursor-pointer border-l-4 border-indigo-400">
+            <summary className="flex justify-between items-center font-semibold text-gray-800 list-none">
+              {faq.question}
+              <span className="transition-transform group-open:rotate-45 text-gray-400 text-xl">+</span>
+            </summary>
+            <p className="mt-3 text-gray-700 transition-all duration-500 ease-in-out">{faq.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
+
+{/* Getting Started Section */}
+<section className="relative py-24 bg-gradient-to-b from-indigo-50 via-white to-indigo-100 overflow-hidden">
+  {/* Abstract floating shapes */}
+  <div className="absolute -top-40 -left-40 w-96 h-96 bg-purple-200/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
+  <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-yellow-200/20 rounded-full filter blur-3xl animate-rotate-slow"></div>
+
+  <div className="max-w-6xl mx-auto px-6">
+    <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-16 bg-gradient-to-r text-[#5c2484] bg-clip-text ">
+      Getting Started is as Easy as...
+    </h2>
+
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
+      {[
+        {
+          step: "1",
+          title: "Start 15-day free trial",
+          desc: "Enjoy full access to our core features on the highest plan.",
+          color: "from-purple-400 to-purple-600",
+        },
+        {
+          step: "2",
+          title: "Get onboarded within minutes",
+          desc: "Receive ongoing emails, tips, and support to help you level up quickly.",
+          color: "from-yellow-400 to-yellow-600",
+        },
+        {
+          step: "3",
+          title: "Choose your plan",
+          desc: "Pick the plan that most suits your needs with the option to upgrade anytime!",
+          color: "from-pink-400 to-pink-600",
+        },
+      ].map((item, i) => (
+        <div
+          key={i}
+          className={`group relative bg-white/80 backdrop-blur-md p-8 rounded-3xl shadow-lg hover:shadow-2xl transition-all duration-500 cursor-pointer overflow-hidden border-l-8 border-gradient-to-r ${item.color}`}
+        >
+          <div className="text-6xl font-bold text-gray-800 mb-4 group-hover:scale-110 transition-transform duration-500">
+            {item.step}
+          </div>
+          <h3 className="text-xl font-semibold text-gray-800 mb-2">{item.title}</h3>
+          <p className="text-gray-600">{item.desc}</p>
+          <button className="mt-6 px-6 py-2 bg-gradient-to-r from-purple-600 to-purple-300 text-white font-semibold rounded-full shadow-lg hover:shadow-2xl transition-all duration-300">
+            Start Your Free Trial
+          </button>
+          {/* Floating accent */}
+          <div className="absolute -top-6 -right-6 w-12 h-12 border-2 border-dashed border-gray-300 rounded-full animate-spin-slow"></div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+{/* Functional Goal Tracker Section */}
+<section className="relative py-24 bg-gradient-to-b from-white via-blue-50 to-indigo-100 overflow-hidden">
+  {/* Floating abstract shapes */}
+  <div className="absolute -top-32 -left-32 w-64 h-64 bg-purple-200/20 rounded-full filter blur-3xl animate-pulse-slow"></div>
+  <div className="absolute -bottom-32 -right-32 w-64 h-64 bg-yellow-200/20 rounded-full filter blur-3xl animate-rotate-slow"></div>
+
+  <div className="max-w-4xl mx-auto px-6">
+    <h2 className="text-4xl md:text-5xl font-extrabold text-center mb-16 bg-gradient-to-r text-[#5c2484] bg-clip-text">
+      Track Your Social Media Goals
+    </h2>
+
+    {/* Add Goal Form */}
+    <div className="mb-12 flex flex-col md:flex-row gap-4 justify-center items-center">
+      <input
+        type="text"
+        placeholder="Goal Title"
+        className="px-4 py-2 rounded-xl border border-gray-300 w-full md:w-2/3 focus:outline-none focus:ring-2 focus:ring-purple-400"
+        id="newGoalTitle"
+      />
+      <input
+        type="number"
+        placeholder="Progress %"
+        className="px-4 py-2 rounded-xl border border-gray-300 w-32 focus:outline-none focus:ring-2 focus:ring-purple-400"
+        id="newGoalProgress"
+      />
+      <button
+        className="px-6 py-2 bg-purple-600 text-white font-semibold rounded-xl shadow-lg hover:bg-purple-700 transition-colors"
+        onClick={() => {
+          const titleInput = document.getElementById("newGoalTitle");
+          const progressInput = document.getElementById("newGoalProgress");
+          const title = titleInput.value.trim();
+          const progress = Number(progressInput.value);
+          if (!title || progress < 0 || progress > 100) return;
+
+          const goalList = document.getElementById("goalList");
+          const id = goalList.children.length + 1;
+          const colors = ["from-purple-500 to-purple-300", "from-yellow-400 to-yellow-200", "from-pink-400 to-pink-300", "from-indigo-500 to-indigo-300", "from-green-400 to-green-300"];
+          const color = colors[id % colors.length];
+
+          const goalItem = document.createElement("div");
+          goalItem.className = "relative flex items-center mb-10";
+          goalItem.innerHTML = `
+            <div class="absolute -left-6 w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center shadow-md">
+              <div class="w-10 h-10 rounded-full bg-gradient-to-r ${color} flex items-center justify-center text-white font-semibold">${progress}%</div>
             </div>
-
-            {/* Question 2 */}
-            <div className="group border border-transparent bg-white/60 backdrop-blur-xl rounded-2xl p-6 shadow-[0_0_25px_rgba(180,0,255,0.08)] hover:shadow-[0_0_45px_rgba(180,0,255,0.2)] hover:-translate-y-1.5 transition-all duration-500">
-              <h3 className="font-semibold text-[#5c2484] text-lg flex items-center">
-                <span className="mr-2 text-[#b026ff] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  💰
-                </span>
-                How much does it cost?
-              </h3>
-              <p className="text-gray-600 mt-2">
-                Basic plan is free. Premium plans offer advanced analytics and
-                team features.
-              </p>
+            <div class="ml-12 p-6 bg-white/80 backdrop-blur-md rounded-3xl shadow-lg w-full">
+              <h3 class="font-semibold text-gray-800 text-lg">${title}</h3>
+              <div class="mt-3 w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+                <div class="h-3 rounded-full bg-gradient-to-r ${color}" style="width: ${progress}%"></div>
+              </div>
+              <p class="mt-2 text-xs text-gray-500">Progress: ${progress}%</p>
             </div>
+          `;
+          goalList.appendChild(goalItem);
 
-            {/* Question 3 */}
-            <div className="group border border-transparent bg-white/60 backdrop-blur-xl rounded-2xl p-6 shadow-[0_0_25px_rgba(180,0,255,0.08)] hover:shadow-[0_0_45px_rgba(180,0,255,0.2)] hover:-translate-y-1.5 transition-all duration-500">
-              <h3 className="font-semibold text-[#5c2484] text-lg flex items-center">
-                <span className="mr-2 text-[#b026ff] opacity-0 group-hover:opacity-100 transition-opacity duration-500">
-                  🚀
-                </span>
-                Is there onboarding?
-              </h3>
-              <p className="text-gray-600 mt-2">
-                Yes — simple guides and tooltips to help you get started
-                quickly.
-              </p>
-            </div>
+          titleInput.value = "";
+          progressInput.value = "";
+        }}
+      >
+        Add Goal
+      </button>
+    </div>
+
+    {/* Goals List */}
+    <div id="goalList" className="relative border-l-2 border-gray-300 ml-6">
+      <div className="relative flex items-center mb-10">
+        <div className="absolute -left-6 w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center shadow-md">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-purple-500 to-purple-300 flex items-center justify-center text-white font-semibold">
+            70%
           </div>
         </div>
-      </section>
+        <div className="ml-12 p-6 bg-white/80 backdrop-blur-md rounded-3xl shadow-lg w-full">
+          <h3 className="font-semibold text-gray-800 text-lg">Schedule 10 Posts</h3>
+          <div className="mt-3 w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-3 rounded-full bg-gradient-to-r from-purple-500 to-purple-300" style={{ width: "70%" }}></div>
+          </div>
+          <p className="mt-2 text-xs text-gray-500">Progress: 70%</p>
+        </div>
+      </div>
 
+      <div className="relative flex items-center mb-10">
+        <div className="absolute -left-6 w-12 h-12 rounded-full bg-gray-200 flex items-center justify-center shadow-md">
+          <div className="w-10 h-10 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-200 flex items-center justify-center text-white font-semibold">
+            40%
+          </div>
+        </div>
+        <div className="ml-12 p-6 bg-white/80 backdrop-blur-md rounded-3xl shadow-lg w-full">
+          <h3 className="font-semibold text-gray-800 text-lg">Increase Engagement</h3>
+          <div className="mt-3 w-full h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div className="h-3 rounded-full bg-gradient-to-r from-yellow-400 to-yellow-200" style={{ width: "40%" }}></div>
+          </div>
+          <p className="mt-2 text-xs text-gray-500">Progress: 40%</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+ 
       {/* CTA Section */}
       <CtaCard />
     </div>
